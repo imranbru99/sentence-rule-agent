@@ -8,6 +8,19 @@ The flag `ruleEnabled` gates the job. When it is off, `SENTENCE_RULE` does not f
 
 Website: https://imrandev.bd
 
+## Features
+
+- **What it does.** Every feature below is on this site. Nothing here calls a model or takes a payment.
+- **Write one sentence.** Put a single sentence on a slip and name where it came from: a caption, a cutline, a letter. The box keeps internal spaces. It does not rewrite the line.
+- **Queue SENTENCE_RULE.** Saving a slip queues a SENTENCE_RULE job. An admin runs the queue with the button on the jobs page, or from the command npm run jobs. The rows live in SQLite.
+- **Read the filing.** The job files the names of the rules that failed. If both rules hold, the filing is Both rules passed. Nothing else is scored.
+- **Two named rules.** Ending mark and Double space are the only checks. The filing uses those names, or the sentence Both rules passed.
+- **ruleEnabled.** When the flag is off, SENTENCE_RULE refuses to write a verdict. A slip that was already filed keeps the verdict it had.
+- **Roles on the desk.** Admin, staff, and member. Staff can edit slips and run the queue. Staff cannot edit roles or delete users.
+- **CSV of the slips.** A member downloads their own sentences. A desk role with export permission downloads every slip, including the filing.
+- **Light and dark.** The page is white with one red underline, or the same underline on a dark page. The choice is stored in this browser.
+- **A journal, not a model.** The public journal explains the two rules in plain language. No language model is called, and no file is uploaded.
+
 ## Roles
 
 - **ADMIN** can edit roles, delete users, change `ruleEnabled`, and run the queue.
